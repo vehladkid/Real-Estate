@@ -1,0 +1,195 @@
+/* ── Global Scroll ── */
+* {
+    scroll-behavior: smooth;
+}
+
+.App {
+    min-height: 100vh;
+    background-color: var(--color-white);
+}
+
+/* ── Luxury Scrollbar ── */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-light);
+}
+
+/* ── GPU-optimized Scroll Reveal Animations ── */
+@keyframes luxFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes luxFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes luxSlideLeft {
+    from {
+        opacity: 0;
+        transform: translate3d(-40px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes luxSlideRight {
+    from {
+        opacity: 0;
+        transform: translate3d(40px, 0, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Scroll reveal classes */
+.lux-reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+}
+
+.lux-reveal.revealed {
+    animation: luxFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lux-reveal-left.revealed {
+    animation: luxSlideLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lux-reveal-right.revealed {
+    animation: luxSlideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lux-reveal-fade.revealed {
+    animation: luxFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Staggered children */
+.lux-stagger>.lux-reveal:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.lux-stagger>.lux-reveal:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.lux-stagger>.lux-reveal:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.lux-stagger>.lux-reveal:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.lux-stagger>.lux-reveal:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.lux-stagger>.lux-reveal:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+/* ── Respect reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+    .lux-reveal,
+    .lux-reveal.revealed,
+    .lux-reveal-left.revealed,
+    .lux-reveal-right.revealed,
+    .lux-reveal-fade.revealed {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ── Smooth transitions for interactive elements ── */
+button,
+a,
+input,
+select,
+textarea {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Focus styles ── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+/* ── Image defaults ── */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ── Luxury text selection ── */
+::selection {
+    background-color: var(--color-gold);
+    color: var(--color-charcoal);
+}
+
+/* ── Typography utilities ── */
+.font-serif {
+    font-family: var(--font-serif);
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.bg-charcoal {
+    background-color: var(--color-charcoal);
+}
+
+.bg-charcoal-light {
+    background-color: var(--color-charcoal-light);
+}
+
+.text-cream {
+    color: var(--color-cream);
+}
+
+.tracking-luxury {
+    letter-spacing: 0.15em;
+}

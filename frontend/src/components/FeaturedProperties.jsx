@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { MapPin, Bed, Bath, Maximize, Heart, Share2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { MapPin, Bed, Bath, Maximize, Heart, Share2, Calendar } from 'lucide-react';
 import { featuredProperties } from '../data/mockData';
 import { toast } from 'sonner';
 import { useScrollReveal, useStaggerReveal } from '../hooks/useScrollReveal';
@@ -8,6 +9,7 @@ const FeaturedProperties = () => {
   const [favorites, setFavorites] = useState([]);
   const headerRef = useScrollReveal();
   const gridRef = useStaggerReveal();
+  const navigate = useNavigate();
 
   const toggleFavorite = (id) => {
     if (favorites.includes(id)) {
@@ -23,8 +25,8 @@ const FeaturedProperties = () => {
     toast.success('Share link copied to clipboard!');
   };
 
-  const handleViewDetails = (property) => {
-    toast.info(`Viewing details for ${property.title}`);
+  const handleBookVisit = (property) => {
+    navigate(`/book-visit?propertyId=${property.id}`);
   };
 
   return (
@@ -74,8 +76,8 @@ const FeaturedProperties = () => {
                   <button
                     onClick={() => toggleFavorite(property.id)}
                     className={`p-2.5 rounded-full backdrop-blur-md transition-all duration-300 ${favorites.includes(property.id)
-                        ? 'bg-luxury-gold text-luxury-charcoal'
-                        : 'bg-white/20 text-white hover:bg-luxury-gold hover:text-luxury-charcoal'
+                      ? 'bg-luxury-gold text-luxury-charcoal'
+                      : 'bg-white/20 text-white hover:bg-luxury-gold hover:text-luxury-charcoal'
                       }`}
                   >
                     <Heart size={16} fill={favorites.includes(property.id) ? 'currentColor' : 'none'} />
@@ -129,17 +131,18 @@ const FeaturedProperties = () => {
                   </div>
                 </div>
 
-                {/* Price + CTA */}
+                {/* Price + CTAs */}
                 <div className="flex items-center justify-between pt-2">
                   <span className="font-serif text-3xl font-light text-luxury-charcoal">
                     ₹{property.price}
                   </span>
                   <button
-                    onClick={() => handleViewDetails(property)}
-                    className="inline-flex items-center text-luxury-gold text-[11px] font-sans font-semibold tracking-luxury uppercase hover:text-luxury-gold-dark transition-colors duration-400 group/btn"
+                    onClick={() => handleBookVisit(property)}
+                    className="inline-flex items-center gap-2 text-luxury-gold text-[11px] font-sans font-semibold tracking-luxury uppercase hover:text-luxury-gold-dark transition-colors duration-400 group/btn"
                   >
-                    View Details
-                    <span className="ml-2 transform group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
+                    <Calendar size={14} />
+                    Book Visit
+                    <span className="transform group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
                   </button>
                 </div>
               </div>

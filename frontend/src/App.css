@@ -1,7 +1,4 @@
-/* ── Global Scroll ── */
-* {
-    scroll-behavior: smooth;
-}
+/* ── Global Reset ── */
 
 .App {
     min-height: 100vh;

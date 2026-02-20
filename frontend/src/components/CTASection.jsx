@@ -1,10 +1,12 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import ROICalculator from './ROICalculator';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const CTASection = () => {
   const sectionRef = useScrollReveal();
+  const navigate = useNavigate();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,12 +49,12 @@ const CTASection = () => {
 
           <ROICalculator />
 
-          <a
-            href="#contact"
+          <button
+            onClick={() => navigate('/book-consultation')}
             className="inline-flex items-center px-10 py-3.5 border border-white/30 text-white text-[12px] font-sans font-medium tracking-luxury uppercase rounded-full hover:bg-white/10 backdrop-blur-sm transition-all duration-500"
           >
             Schedule Consultation
-          </a>
+          </button>
         </div>
 
         {/* Trust indicators */}

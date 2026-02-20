@@ -91,12 +91,14 @@ const HeroSection = () => {
           >
             <a
               href="#properties"
+              onClick={(e) => { e.preventDefault(); document.querySelector('#properties')?.scrollIntoView({ behavior: 'smooth' }); }}
               className="inline-flex items-center px-8 sm:px-10 py-3.5 bg-luxury-gold text-luxury-charcoal text-[12px] sm:text-[13px] font-sans font-semibold tracking-luxury uppercase rounded-full hover:bg-luxury-gold-light transition-all duration-500 shadow-lg shadow-luxury-gold/20"
             >
               View Properties
             </a>
             <a
               href="#contact"
+              onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }); }}
               className="inline-flex items-center px-8 sm:px-10 py-3.5 border border-white/30 text-white text-[12px] sm:text-[13px] font-sans font-medium tracking-luxury uppercase rounded-full hover:bg-white/10 backdrop-blur-sm transition-all duration-500"
             >
               Schedule Viewing

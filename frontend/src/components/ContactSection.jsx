@@ -1,22 +1,63 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { toast } from 'sonner';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useAuth } from '../hooks/useAuth';
+import { supabase } from '../lib/supabaseClient';
 
 const ContactSection = () => {
+  const { user, profile } = useAuth();
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     message: ''
   });
+  const [loading, setLoading] = useState(false);
   const headerRef = useScrollReveal();
   const formRef = useScrollReveal({ threshold: 0.1 });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // If logged in with complete profile, insert into Supabase
+    if (user && user.email_confirmed_at && profile?.phone) {
+      setLoading(true);
+      const { error } = await supabase
+        .from('consultations')
+        .insert({
+          user_id: user.id,
+          preferred_date: new Date().toISOString().split('T')[0],
+          message: `[Contact Form] Name: ${formData.name}, Email: ${formData.email}, Phone: ${formData.phone}. Message: ${formData.message}`,
+        });
+
+      setLoading(false);
+
+      if (error) {
+        toast.error('Failed to send message', { description: error.message });
+        return;
+      }
+
+      toast.success('Message sent successfully!', {
+        description: 'Our team will get back to you within 24 hours.'
+      });
+      setFormData({ name: '', email: '', phone: '', message: '' });
+      return;
+    }
+
+    // If not logged in, redirect to login
+    if (!user) {
+      toast.info('Please sign in to send a message');
+      navigate('/login?redirect=/#contact');
+      return;
+    }
+
+    // Fallback — basic toast for unverified/incomplete users
     toast.success('Message sent successfully!', {
       description: 'Our team will get back to you within 24 hours.'
     });
@@ -175,10 +216,11 @@ const ContactSection = () => {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-3.5 bg-luxury-charcoal text-white text-[12px] font-sans font-semibold tracking-luxury uppercase hover:bg-luxury-charcoal-light transition-all duration-500"
+                  disabled={loading}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-3.5 bg-luxury-charcoal text-white text-[12px] font-sans font-semibold tracking-luxury uppercase hover:bg-luxury-charcoal-light transition-all duration-500 disabled:opacity-50"
                 >
                   <Send size={14} />
-                  Send Message
+                  {loading ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             </div>
